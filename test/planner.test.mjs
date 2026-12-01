@@ -69,7 +69,7 @@ function exhaustive(jobs, capacities, fresh, index = 0) {
   return result;
 }
 
-test("300 seeded small inputs agree with an independent exhaustive oracle", () => {
+test("300 seeded inputs agree with feasibility checks and an independent exhaustive oracle", () => {
   let seed = 19;
   function random(max) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -82,7 +82,10 @@ test("300 seeded small inputs agree with an independent exhaustive oracle", () =
       fresh: 2 + random(12),
       kerf: random(3),
     };
-    if (Math.max(...input.demand) + input.kerf > Math.max(input.fresh, ...input.offcuts)) continue;
+    if (Math.max(...input.demand) + input.kerf > Math.max(input.fresh, ...input.offcuts)) {
+      assert.throws(() => planCuts(input), /exceeds every strip/);
+      continue;
+    }
     const expected = exhaustive(input.demand.map((length) => length + input.kerf), [...input.offcuts], input.fresh);
     const result = planCuts(input);
     if (expected === Infinity) assert.equal(result.status, "infeasible");
