@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Plan cuts from leftover event banner material before ordering new strips.">
+  <title>Stripwise · Banner offcut planning</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="top"><div><span class="mark" aria-hidden="true"></span><strong>Stripwise</strong></div><span>Banner offcut planning</span></header>
+  <main>
+    <section class="intro">
+      <h1>Use the offcuts first.</h1>
+      <p>Turn leftover banner strips into a cut list before you order new material.</p>
+    </section>
+    <div class="workbench">
+      <form id="inputs" aria-label="Planner inputs">
+        <div class="form-head"><h2>Materials &amp; cuts</h2><button type="button" class="quiet" id="sample">Load example</button></div>
+        <p class="instructions">Use strips of the same material and width. Enter lengths in millimetres, separated by commas or new lines.</p>
+        <label for="offcuts">Offcuts in stock</label>
+        <textarea id="offcuts" rows="2" spellcheck="false"></textarea>
+        <label for="demand">Pieces to cut</label>
+        <textarea id="demand" rows="2" spellcheck="false" required></textarea>
+        <div class="pair">
+          <div><label for="fresh">New strip length</label><div class="unit"><input id="fresh" type="number" min="1" max="100000" value="1000" required><span>mm</span></div></div>
+          <div><label for="kerf">Loss per cut</label><div class="unit"><input id="kerf" type="number" min="0" max="100" value="5" required><span>mm</span></div></div>
+        </div>
+        <button class="primary" type="submit">Calculate cut plan <span aria-hidden="true">→</span></button>
+        <p id="mode" class="note">Synthetic example · edit the lengths to try your own stock.</p>
+      </form>
+      <section id="results" aria-labelledby="result-title">
+        <div class="result-head"><div><h2 id="result-title">Cut plan</h2><p id="summary" role="status" aria-live="polite"></p></div><button class="quiet" id="export" type="button" hidden>Download CSV</button></div>
+        <p id="error" role="alert" hidden></p>
+        <div id="output">
+          <div class="metrics" id="metrics"></div>
+          <div class="legend"><span><i class="used"></i> Piece</span><span><i class="loss"></i> Cut loss</span><span><i class="rest"></i> Left over</span></div>
+          <ol id="strips" aria-label="Strip-by-strip cut list"></ol>
+          <p class="note" id="spare"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>Stripwise <span>·</span> Local-only planner <span>·</span> One-dimensional cutting</footer>
+</body>
+</html>
